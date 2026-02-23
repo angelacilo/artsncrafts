@@ -2,7 +2,37 @@
 const navLinks = document.querySelectorAll('.nav-link');
 const sections = document.querySelectorAll('.section');
 
-// Update active nav link based on scroll position
+// ========================================
+// SMOOTH SCROLLING
+// Scroll smoothly when clicking navbar links
+// ========================================
+navLinks.forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    
+    const targetId = link.getAttribute('href');
+    const targetSection = document.querySelector(targetId);
+    
+    if (targetSection) {
+      // Smooth scroll to the target section
+      targetSection.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+      
+      // Update active link
+      navLinks.forEach(navLink => {
+        navLink.classList.remove('active');
+      });
+      link.classList.add('active');
+    }
+  });
+});
+
+// ========================================
+// UPDATE ACTIVE LINK ON SCROLL
+// Highlight current section in navbar
+// ========================================
 function updateActiveLink() {
   let currentSection = '';
   
@@ -23,18 +53,18 @@ function updateActiveLink() {
   });
 }
 
+const contactForm = document.getElementById('contactForm');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    // The form will be submitted to Formspree automatically
+    // Formspree handles server-side processing
+    console.log('Contact form submitted to Formspree');
+  });
+}
+
 // Update active link on scroll
 window.addEventListener('scroll', updateActiveLink);
 
 // Update active link on page load
 document.addEventListener('DOMContentLoaded', updateActiveLink);
-
-// Handle contact form submission
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-  contactForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    alert('Thank you for your message! I will get back to you soon.');
-    this.reset();
-  });
-}

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Portfolio</title>
     <link rel="stylesheet" href="css/styles.css">
+    <!-- Font Awesome for social media icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
@@ -17,13 +19,34 @@
             <a href="#portfolio">Projects</a>
             <a href="#contact">Contact</a>
         </ul>
+        <!-- Dark/Light Mode Toggle Button -->
+        <button id="themeToggle" class="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </button>
     </nav>
 
     <!-- Hero Section -->
     <section id="hero" class="hero">
+        <!-- Hero Profile Image -->
+        <img src="images/angel.jpg" alt="Angel" class="hero-image">
         <h1>Hello, I'm Angel</h1>
         <p>Beginner Web Developer</p>
         <p>Currently learning HTML, CSS, and JavaScript</p>
+        <!-- Social Media Links -->
+        <div class="social-links">
+            <a href="https://www.facebook.com/angelmarielacilo/" target="_blank" aria-label="Facebook">
+                <i class="fab fa-facebook"></i>
+            </a>
+            <a href="https://ph.pinterest.com/syxte3n/" target="_blank" aria-label="Pinterest">
+                <i class="fab fa-pinterest"></i>
+            </a>
+            <a href="https://github.com/angelacilo" target="_blank" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.youtube.com/@himari9561" target="_blank" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+        </div>
     </section>
 
     <!-- About Me Section -->
@@ -39,29 +62,38 @@
     <!-- My Projects Section -->
     <section id="portfolio" class="portfolio">
         <h2>My Projects</h2>
-        <div class="project">
-            <h3>Simple Portfolio Website</h3>
-            <p>A basic personal website made using HTML and CSS.</p>
-        </div>
-        <div class="project">
-            <h3>To-Do List</h3>
-            <p>A simple to-do list using JavaScript for practice.</p>
-        </div>
-        <div class="project">
-            <h3>Calculator</h3>
-            <p>A basic calculator created to learn JavaScript logic.</p>
+        <div class="projects-container">
+            <div class="project">
+                <img src="images/portfolio.png" alt="Simple Portfolio Website" class="project-image">
+                <h3>Simple Portfolio Website</h3>
+                <p>A basic personal website made using HTML and CSS.</p>
+                <a href="https://angelm.vercel.app/" target="_blank">View Project</a>
+            </div>
+            <div class="project">
+                <img src="images/todo.png" alt="To-Do List" class="project-image">
+                <h3>To-Do List</h3>
+                <p>A simple to-do list using JavaScript for practice.</p>
+                <a href="https://github.com/CodeExplainedRepo/To-Do-List.git" target="_blank">View Project</a>
+            </div>
+            <div class="project">
+                <img src="images/calculator.png" alt="Calculator" class="project-image">
+                <h3>Calculator</h3>
+                <p>A basic calculator created to learn JavaScript logic.</p>
+                <a href="https://github.com/SimpleMobileTools/Simple-Calculator.git" target="_blank">View Project</a>
+            </div>
         </div>
     </section>
 
     <!-- Contact Me Section -->
     <section id="contact" class="contact">
         <h2>Contact Me</h2>
-        <form id="contactForm">
-            <input type="text" placeholder="Your Name" required>
+        <!-- Formspree Contact Form -->
+        <form id="contactForm" action="https://formspree.io/f/mqedgazn" method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
             <br><br>
-            <input type="email" placeholder="Your Email" required>
+            <input type="email" name="email" placeholder="Your Email" required>
             <br><br>
-            <textarea placeholder="Your Message" required></textarea>
+            <textarea name="message" placeholder="Your Message" required></textarea>
             <br><br>
             <button type="submit">Send Message</button>
         </form>
