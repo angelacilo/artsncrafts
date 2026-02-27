@@ -112,9 +112,7 @@ body {
   border-bottom: 2px solid var(--accent-color);
 }
 
-/* ========================================
-   DARK/LIGHT MODE TOGGLE BUTTON
-   ======================================== */
+/*  DARK/LIGHT MODE TOGGLE BUTTON*/
 .theme-toggle {
   background: var(--accent-color);
   color: white;
